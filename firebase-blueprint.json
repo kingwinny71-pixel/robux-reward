@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and coin balance information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "robloxUsername": { "type": "string" },
+        "coins": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "dailyBonusLastClaimed": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "referralsCount": { "type": "number" }
+      },
+      "required": ["uid", "email", "robloxUsername", "coins", "createdAt", "role"]
+    },
+    "RewardHistory": {
+      "title": "RewardHistory",
+      "description": "Log of earned rewards",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "robloxUsername": { "type": "string" },
+        "coinsEarned": { "type": "number" },
+        "type": { "type": "string", "enum": ["ad", "daily", "referral_bonus", "admin_adjustment"] },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "robloxUsername", "coinsEarned", "type", "timestamp"]
+    },
+    "RedeemRequest": {
+      "title": "RedeemRequest",
+      "description": "Robux redemption requests submitted by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "robloxUsername": { "type": "string" },
+        "rewardOption": { "type": "string" },
+        "coinsSpent": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string" },
+        "processedAt": { "type": "string" },
+        "adminComment": { "type": "string" }
+      },
+      "required": ["userId", "email", "robloxUsername", "rewardOption", "coinsSpent", "status", "createdAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "dailyBonusAmount": { "type": "number" },
+        "referralBonusAmount": { "type": "number" }
+      },
+      "required": ["dailyBonusAmount", "referralBonusAmount"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual user accounts"
+    },
+    "reward_history/{historyId}": {
+      "schema": "RewardHistory",
+      "description": "Global history of all rewards earned"
+    },
+    "redeems/{redeemId}": {
+      "schema": "RedeemRequest",
+      "description": "All Robux redemption requests"
+    },
+    "settings/{settingsId}": {
+      "schema": "SystemSettings",
+      "description": "Global settings parameters"
+    }
+  }
+}

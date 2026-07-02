@@ -1,0 +1,6 @@
+{
+  "name": "RobuxReward",
+  "description": "A high-polish, full-stack Roblox rewards platform where users earn coins by watching rewarded ads and redeem them for Robux. Built with React, Tailwind, Express, and Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
